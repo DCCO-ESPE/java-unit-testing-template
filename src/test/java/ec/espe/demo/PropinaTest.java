@@ -21,4 +21,22 @@ class PropinaTest {
   //  - porcentaje 0 devuelve subtotal
   //  - porcentaje 100 duplica subtotal
   //  - porcentaje fuera de rango lanza excepcion
+  @Test
+  void totalConPropina_porcentajeCero_devuelveSubtotal() {
+    double obtenido = Propina.totalConPropina(150.0, 0.0);
+    assertEquals(150.0, obtenido, 0.000001);
+  }
+  @Test
+  void totalConPropina_porcentajeCien_duplicaSubtotal() {
+    double obtenido = Propina.totalConPropina(200.0, 100.0);
+    assertEquals(400.0, obtenido, 0.000001);
+  }
+  @Test
+  void totalConPropina_porcentajeFueraDeRango_lanzaExcepcion() {
+    assertThrows(IllegalArgumentException.class,
+        () -> Propina.totalConPropina(100.0, 150.0));
+    assertThrows(IllegalArgumentException.class,
+        () -> Propina.totalConPropina(100.0, -10.0));
+  }
+  
 }
