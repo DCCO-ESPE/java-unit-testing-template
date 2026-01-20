@@ -14,4 +14,17 @@ class PropinaTest {
     assertThrows(IllegalArgumentException.class,
         () -> Propina.totalConPropina(-1.0, 10.0));
   }
+
+  @Test 
+  void totalConPropina_porcentajeNegativo_lanzaExcepcion() {
+    assertThrows(IllegalArgumentException.class,
+        () -> Propina.totalConPropina(100.0, -8.0));
+  }
+  @Test 
+  void totalConPropina_porcentajeMayorCien_lanzaExcepcion() {
+    assertThrows(IllegalArgumentException.class,
+        () -> Propina.totalConPropina(100.0, 115.0));
+  }
+
+
 }
